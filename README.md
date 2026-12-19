@@ -24,7 +24,7 @@
 | --- | --- |
 | Live app | https://hisabkhata-p6i6.onrender.com/ |
 | GitHub repository | https://github.com/mayukhdeydhara17/HisabKhata |
-| Video (3 minutes) | Add your recorded demo video link here |
+| Video (3 minutes) | [Watch the HisabKhata demo](https://drive.google.com/file/d/1L3Ted2TM-tQ8WS7lCk7n6wl_1ZR9DbU4/view?usp=drive_link) |
 | Slides (PDF) | Add the presentation PDF link here, if required |
 | Problem statement | Add the official Buildathon problem statement ID/title here |
 
