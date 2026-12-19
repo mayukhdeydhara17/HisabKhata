@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>হিসাবখাতা (HisabKhata)</title>
+<title>HisabKhata — Digital Shop Ledger</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -89,8 +89,8 @@ button small{font-weight:400;opacity:.85;margin-left:.3rem}
 <main class="scene" id="scene"><div class="stage" id="stage">
  <section class="hero">
   <h1>হিসাবখাতা<span class="en">HisabKhata</span></h1>
-  <p class="welcome">হিসাবখাতায় স্বাগতম!</p>
-  <p class="tag">আপনার প্রতিদিনের হিসাব, এখন আরও সহজ।<small>পাড়ার দোকানের অর্ডার, বাকি আর কথা দেওয়া পেমেন্ট — কিছুই আর ভুলবে না।</small></p>
+  <p class="welcome">Welcome to HisabKhata!</p>
+  <p class="tag">Your everyday bookkeeping, made easier.<small>Track neighbourhood shop orders, outstanding balances and payment promises — without forgetting a thing.</small></p>
   <div class="shelf" aria-hidden="true">
    <div class="gen" style="--z:90px;--d:0s;left:8%;top:40px"></div><div class="gen" style="--z:-60px;--d:1s;left:84%;top:20px"></div>
    <div class="gen" style="--z:120px;--d:2s;left:76%;top:200px"></div><div class="gen" style="--z:30px;--d:.6s;left:14%;top:210px"></div>
@@ -101,49 +101,49 @@ button small{font-weight:400;opacity:.85;margin-left:.3rem}
     <div class="f back"><b>হিসাব</b></div><div class="f pages r"></div><div class="f pages l"></div><div class="f cap t"></div><div class="f cap b"></div>
    </div><div class="shadow"></div>
   </div>
-  <div class="coin">বাকি <span id="due">₹০</span></div>
+  <div class="coin">Due <span id="due">₹0</span></div>
  </section>
 
  <div class="panels">
-  <section class="panel" style="--z:40px"><h2>নতুন অর্ডার</h2>
-   <label for="c">ক্রেতার নাম <small>(পরীক্ষামূলক ডেটা)</small></label><input id="c" value="rina" autocomplete="off">
-   <label for="m">ক্রেতার বার্তা <small>(যেমন: 2 kg atta, 1 kg rice — atta/rice/dal/sugar/oil)</small></label><input id="m" value="same as last week, plus 2 kg atta" autocomplete="off">
-   <label for="a">জমা পেয়েছি (₹)</label><input id="a" type="number" min="0" value="450">
+  <section class="panel" style="--z:40px"><h2>New Order</h2>
+   <label for="c">Customer Name <small>(demo data)</small></label><input id="c" value="rina" autocomplete="off">
+   <label for="m">Customer Message <small>(e.g. 2 kg atta, 1 kg rice — atta/rice/dal/sugar/oil)</small></label><input id="m" value="same as last week, plus 2 kg atta" autocomplete="off">
+   <label for="a">Amount Received (₹)</label><input id="a" type="number" min="0" value="450">
    <div class="row">
-    <button class="go" id="bo">অর্ডার দিন</button>
-    <button class="go" id="bp">টাকা জমা লিখুন</button>
-    <button id="br">তাগাদার বার্তা</button>
+    <button class="go" id="bo">Place Order</button>
+    <button class="go" id="bp">Record Payment</button>
+    <button id="br">Payment Reminder</button>
    </div></section>
-  <section class="panel" style="--z:80px"><h2>ফলাফল</h2>
-   <div class="out empty" id="out" aria-live="polite">অর্ডার দিন অথবা আজকের তালিকা খুলুন।</div>
-   <div class="row"><button id="bd">আজকের তালিকা</button>
-    <button id="bm">কী মনে আছে?</button>
-    <button id="bf">আমাকে ভুলে যান</button></div></section>
+  <section class="panel" style="--z:80px"><h2>Results</h2>
+   <div class="out empty" id="out" aria-live="polite">Place an order or open today’s summary.</div>
+   <div class="row"><button id="bd">Today’s Summary</button>
+    <button id="bm">What Do You Remember?</button>
+    <button id="bf">Forget Customer</button></div></section>
  </div>
 </div></main>
 
 <script>
 const $=id=>document.getElementById(id);
 const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
-const bn=n=>Number(n).toLocaleString('bn-IN');
+const bn=n=>Number(n).toLocaleString('en-IN');
 const rs=n=>'₹'+bn(Math.round(n));
-const NAMES={atta:'আটা',rice:'চাল',dal:'ডাল',sugar:'চিনি',oil:'তেল'};
-const UNITS={kg:'কেজি',l:'লিটার'};
+const NAMES={atta:'flour',rice:'rice',dal:'lentils',sugar:'sugar',oil:'oil'};
+const UNITS={kg:'kg',l:'litres'};
 const line=i=>`${bn(i.qty)} ${UNITS[i.unit||'kg']||i.unit||''} ${NAMES[i.name]||i.name}`;
 const setDue=n=>{$('due').textContent=rs(n)};
 const cust=()=>$('c').value.trim();
 function put(...nodes){const o=$('out');o.className='out';o.replaceChildren(...nodes);void o.offsetWidth;o.classList.add('pop')}
 async function call(url,opt){
   try{const r=await fetch(url,opt);const j=await r.json().catch(()=>({}));
-    if(!r.ok)throw new Error(j.detail?JSON.stringify(j.detail):'সার্ভারে সমস্যা '+r.status);return j}
-  catch(e){put(h('p','err','কিছু একটা গোলমাল হয়েছে: '+e.message+' (টার্মিনালে বিস্তারিত দেখুন)'));return null}}
+    if(!r.ok)throw new Error(j.detail?JSON.stringify(j.detail):'Server error '+r.status);return j}
+  catch(e){put(h('p','err','Something went wrong: '+e.message+' (see server logs for details)'));return null}}
 const post=(u,b)=>call(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
-const needCust=()=>{if(cust())return true;put(h('p','err','ক্রেতার নাম লিখুন।'));return false};
+const needCust=()=>{if(cust())return true;put(h('p','err','Please enter the customer name.'));return false};
 
 let pendingOrder = null;
 function resetOrderPreview(){
   pendingOrder = null;
-  $('bo').textContent = 'অর্ডার দিন';
+  $('bo').textContent = 'Place Order';
   $('bo').disabled = false;
 }
 $('c').addEventListener('input', resetOrderPreview);
@@ -155,49 +155,49 @@ $('bo').onclick=async()=>{
   const payload={customer:cust(),message:$('m').value,paid_amount:+$('a').value||0};
   if(!pendingOrder){
     const d=await post('/preview-order',payload);if(!d)return;
-    if(!d.items.length)return put(h('p','',''+(d.message||'অর্ডার তৈরি করা গেল না।')));
+    if(!d.items.length)return put(h('p','',''+(d.message||'Could not create the order.')));
     pendingOrder={...payload,items:d.items};
     const ul=h('ul');d.items.forEach(i=>ul.append(h('li','',line(i))));
-    const confirm=h('button','go','নিশ্চিত করে সেভ করুন');
+    const confirm=h('button','go','Confirm and Save');
     confirm.onclick=async()=>{
       confirm.disabled=true;
       const saved=await post('/order',{...pendingOrder,expected_items:pendingOrder.items});
       if(!saved){confirm.disabled=false;return}
-      if(!saved.items.length){resetOrderPreview();return put(h('p','',''+(saved.message||'অর্ডার সেভ করা গেল না।')))}
+      if(!saved.items.length){resetOrderPreview();return put(h('p','',''+(saved.message||'Could not save the order.')))}
       setDue(saved.due_now);
-      const n=[h('h3','','অর্ডার হয়ে গেছে'),ul,h('p','','মোট: '+rs(saved.total)),h('p','','জমা পেয়েছি: '+rs(saved.paid)),h('p','','এখন বাকি: '+rs(saved.due_now)),h('p','',saved.memory_saved?'ক্রেতার তথ্য মনে রাখা হয়েছে (Geniffy-তে সিঙ্ক হয়েছে)।':'অর্ডার সেভ হয়েছে, কিন্তু Geniffy মেমোরি সিঙ্ক করতে সমস্যা হয়েছে।')];
-      if(saved.previous_due>0)n.push(h('p','flag','আগের বাকি: '+rs(saved.previous_due)+'। '+saved.flag));
+      const n=[h('h3','','Order Confirmed'),ul,h('p','','Total: '+rs(saved.total)),h('p','','Received: '+rs(saved.paid)),h('p','','Remaining Due: '+rs(saved.due_now)),h('p','',saved.memory_saved?'Customer information saved and synced with Geniffy.':'Order saved, but Geniffy memory sync failed.')];
+      if(saved.previous_due>0)n.push(h('p','flag','Previous Due: '+rs(saved.previous_due)+'। '+saved.flag));
       resetOrderPreview();
       put(...n);
     };
-    const cancel=h('button','','বাতিল');
-    cancel.onclick=()=>{resetOrderPreview();put(h('p','','অর্ডার বাতিল করা হয়েছে। কিছুই সেভ হয়নি।'))};
-    $('bo').textContent='যাচাই করুন ↓';
+    const cancel=h('button','','Cancel');
+    cancel.onclick=()=>{resetOrderPreview();put(h('p','','Order cancelled. Nothing was saved.'))};
+    $('bo').textContent='Review Order ↓';
     $('bo').disabled=true;
-    put(h('h3','','সেভ করার আগে অর্ডারটা দেখে নিন'),ul,h('p','','আনুমানিক মোট: '+rs(d.total)),h('p','','জমা পেয়েছি: '+rs(payload.paid_amount)),h('p','','এটা শুধু প্রিভিউ। এখনও কিছুই সেভ হয়নি।'),confirm,cancel);
+    put(h('h3','','Review Your Order Before Saving'),ul,h('p','','Estimated Total: '+rs(d.total)),h('p','','Received: '+rs(payload.paid_amount)),h('p','','This is only a preview. Nothing has been saved yet.'),confirm,cancel);
     return;
   }
   // The visible confirmation action is rendered in the preview panel.
 };
 $('bp').onclick=async()=>{if(!needCust())return;
   const d=await post('/payment',{customer:cust(),amount:+$('a').value||0});if(!d)return;
-  setDue(d.due_now);put(h('h3','','টাকা জমা লেখা হয়েছে'),h('p','','এখন বাকি: '+rs(d.due_now)),h('p','',d.memory_saved?'পেমেন্ট Geniffy মেমোরিতে সেভ হয়েছে।':'পেমেন্ট খাতায় লেখা হয়েছে; Geniffy সিঙ্কে সমস্যা হয়েছে।'))};
+  setDue(d.due_now);put(h('h3','','Payment Recorded'),h('p','','Remaining Due: '+rs(d.due_now)),h('p','',d.memory_saved?'Payment saved in Geniffy memory.':'Payment recorded in the ledger, but Geniffy sync failed.'))};
 $('br').onclick=async()=>{if(!needCust())return;
   const d=await call('/reminder/'+encodeURIComponent(cust()));if(!d)return;
-  const b=h('button','','কপি করুন');b.onclick=()=>navigator.clipboard.writeText(d.draft);
-  put(h('h3','','তাগাদার বার্তা'),h('pre','',d.draft),b)};
+  const b=h('button','','Copy Reminder');b.onclick=()=>navigator.clipboard.writeText(d.draft);
+  put(h('h3','','Payment Reminder'),h('pre','',d.draft),b)};
 $('bd').onclick=async()=>{
-  const d=await call('/daily');if(!d)return;const n=[h('h3','','ডেলিভারি')];
+  const d=await call('/daily');if(!d)return;const n=[h('h3','','Deliveries')];
   const dl=h('ul');d.deliveries.forEach(x=>{let t=x.items;try{t=JSON.parse(x.items).map(line).join(', ')}catch{}
-    dl.append(h('li','',`${x.customer}: ${t}`))});if(!dl.children.length)dl.append(h('li','','কিছু নেই'));
-  const cl=h('ul');d.collect.forEach(x=>cl.append(h('li','',`${x.customer}: ${rs(x.due)}`)));if(!cl.children.length)cl.append(h('li','','কিছু নেই'));
-  const pl=h('ul');d.promises_due.forEach(x=>pl.append(h('li','',`${x.customer}: ${x.note} (${x.due_on})`)));if(!pl.children.length)pl.append(h('li','','কিছু নেই'));
-  put(...n,dl,h('h3','','আদায় করতে হবে'),cl,h('h3','','কথা দেওয়া পেমেন্ট'),pl)};
+    dl.append(h('li','',`${x.customer}: ${t}`))});if(!dl.children.length)dl.append(h('li','','None'));
+  const cl=h('ul');d.collect.forEach(x=>cl.append(h('li','',`${x.customer}: ${rs(x.due)}`)));if(!cl.children.length)cl.append(h('li','','None'));
+  const pl=h('ul');d.promises_due.forEach(x=>pl.append(h('li','',`${x.customer}: ${x.note} (${x.due_on})`)));if(!pl.children.length)pl.append(h('li','','None'));
+  put(...n,dl,h('h3','','Outstanding Dues'),cl,h('h3','','Promised Payments'),pl)};
 $('bm').onclick=async()=>{if(!needCust())return;
-  const d=await call('/remember/'+encodeURIComponent(cust()));if(d)put(h('h3','','খাতার যা মনে আছে'),h('pre','',d.memory))};
+  const d=await call('/remember/'+encodeURIComponent(cust()));if(d)put(h('h3','','Customer Memory'),h('pre','',d.memory))};
 $('bf').onclick=async()=>{if(!needCust())return;
   const d=await call('/customer/'+encodeURIComponent(cust()),{method:'DELETE'});
-  if(d)put(h('h3','','মেমোরি মুছে ফেলা হয়েছে'),h('p','',cust()+': Geniffy মেমোরি মুছে ফেলা হয়েছে।'))};
+  if(d)put(h('h3','','Customer Memory Deleted'),h('p','',cust()+': Geniffy memory has been deleted.'))};
 
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const s=$('stage'),b=$('bridge');
