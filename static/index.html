@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>হিসাবখাতা (HisabKhata)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--alta:#C8202F;--maroon:#4E0B17;--haldi:#F0A81C;--sari:#FBF3E2;--ink:#3A0B12;--indigo:#1D2B5C}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--sari);
+ font-family:"Hind Siliguri","Nirmala UI","Segoe UI",system-ui,sans-serif;
+ background:radial-gradient(ellipse at 30% 10%,#9d1626 0,var(--maroon) 70%)}
+.alpona,.bridge{position:fixed;left:0;width:100%;pointer-events:none;z-index:0}
+.alpona{top:0;height:100%;opacity:.11}
+.bridge{bottom:0;opacity:.3;transition:transform .2s;transform:translateX(var(--bx,0))}
+.scene{position:relative;z-index:1;perspective:1400px;max-width:1120px;margin:0 auto;padding:2rem 1.2rem 7rem}
+.stage{display:grid;grid-template-columns:5fr 7fr;gap:2.5rem;align-items:center;transform-style:preserve-3d;
+ transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+.hero{transform-style:preserve-3d;text-align:center}
+h1{font-size:clamp(2.6rem,6vw,4.2rem);margin:0;line-height:1.15;color:var(--sari);transform:translateZ(60px);
+ text-shadow:1px 1px 0 #b36b00,2px 2px 0 #b36b00,3px 3px 0 #b36b00,4px 4px 0 #b36b00,5px 5px 0 #b36b00,8px 14px 22px rgba(0,0,0,.5)}
+.tag{margin:.6rem auto 0;max-width:30ch;transform:translateZ(40px);line-height:1.6}
+.en{display:block;font-size:1rem;letter-spacing:.3em;text-transform:uppercase;color:var(--haldi);text-shadow:none;margin-top:.3rem}
+.welcome{margin:1rem auto 0;transform:translateZ(50px);font-size:1.5rem;font-weight:700;color:var(--haldi)}
+.tag small{display:block;opacity:.8}
+.shelf{position:relative;height:300px;margin:1.5rem 0;transform-style:preserve-3d}
+.book{--W:170px;--H:230px;--D:48px;position:absolute;left:calc(50% - 85px);top:30px;width:var(--W);height:var(--H);
+ transform-style:preserve-3d;animation:spin 16s linear infinite}
+.f{position:absolute;backface-visibility:hidden}
+.front,.back{width:var(--W);height:var(--H);background:linear-gradient(135deg,#d3283a,#8f1423);border:3px solid var(--haldi);border-radius:4px 10px 10px 4px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--haldi);font-weight:700}
+.front{transform:translateZ(24px)}.back{transform:rotateY(180deg) translateZ(24px)}
+.front b{font-size:2.6rem;line-height:1.1}.front svg{width:110px;height:110px}
+.pages{width:var(--D);height:var(--H);left:calc((var(--W) - var(--D))/2);background:repeating-linear-gradient(0deg,#fff 0 3px,#e8dcc0 3px 4px)}
+.pages.r{transform:rotateY(90deg) translateZ(85px)}
+.pages.l{transform:rotateY(-90deg) translateZ(85px);background:linear-gradient(90deg,#6d0f1c,#a3182a);border-left:3px solid var(--haldi)}
+.cap{width:var(--W);height:var(--D);top:calc((var(--H) - var(--D))/2);background:#efe3c8}
+.cap.t{transform:rotateX(90deg) translateZ(115px)}.cap.b{transform:rotateX(-90deg) translateZ(115px)}
+.shadow{position:absolute;left:calc(50% - 90px);bottom:6px;width:180px;height:28px;border-radius:50%;
+ background:radial-gradient(rgba(0,0,0,.55),transparent 70%);transform:rotateX(90deg)}
+.gen{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd36b,var(--haldi) 55%,#b86e00);
+ transform:translateZ(var(--z));animation:bob 5s ease-in-out infinite;animation-delay:var(--d)}
+.coin{display:inline-block;transform:translateZ(80px);background:var(--haldi);color:var(--ink);border:3px solid var(--sari);
+ border-radius:999px;padding:.35rem 1.4rem;font-size:1.25rem;font-weight:700;box-shadow:0 14px 24px rgba(0,0,0,.45)}
+.coin span{font-size:1.7rem}
+.panels{display:grid;gap:1.8rem;transform-style:preserve-3d}
+.panel{position:relative;background:rgba(251,243,226,.96);color:var(--ink);border:2px solid var(--haldi);border-radius:16px 16px 4px 4px;
+ padding:1.2rem 1.4rem 1.9rem;box-shadow:0 34px 50px rgba(0,0,0,.45);transform:translateZ(var(--z))}
+.panel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;
+ background:repeating-linear-gradient(90deg,var(--alta) 0 14px,var(--haldi) 14px 18px,var(--alta) 18px 32px,#fff 32px 36px)}
+h2{margin:0 0 .5rem;font-size:1.25rem;color:var(--alta);padding-bottom:.4rem;border-bottom:2px dashed var(--alta)}
+label{display:block;margin:.6rem 0 .2rem;font-weight:600}label small{font-weight:400;opacity:.7}
+input{width:100%;font:inherit;padding:.55rem .7rem;border:2px solid #dcbc7e;border-radius:10px;background:#fff;color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+button{font:inherit;cursor:pointer;border-radius:999px;padding:.5rem 1.1rem;border:2px solid var(--alta);background:#fff;color:var(--alta);
+ font-weight:600;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-3px) translateZ(20px);box-shadow:0 10px 16px rgba(78,11,23,.3)}
+button.go{background:var(--alta);color:#fff;border-bottom:4px solid var(--haldi)}
+button small{font-weight:400;opacity:.85;margin-left:.3rem}
+.out{min-height:140px;transform-origin:top;line-height:1.5}
+.out.pop{animation:pop .45s ease-out}
+.out ul{margin:.3rem 0;padding-left:1.2rem}.out .flag{background:#fde7e9;border-left:5px solid var(--alta);padding:.4rem .7rem;margin:.5rem 0}
+.out pre{white-space:pre-wrap;background:#fff;padding:.7rem;border-radius:8px;border:1px dashed #b88;max-height:220px;overflow:auto}
+.out h3{margin:.7rem 0 .2rem;color:var(--indigo);font-size:1.05rem}.err{color:#a00}
+.empty{opacity:.75}
+@keyframes spin{from{transform:rotateX(-14deg) rotateY(0)}to{transform:rotateX(-14deg) rotateY(360deg)}}
+@keyframes bob{0%,100%{transform:translateZ(var(--z)) translateY(0)}50%{transform:translateZ(var(--z)) translateY(-16px)}}
+@keyframes pop{from{opacity:0;transform:rotateX(-20deg) translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:860px){.stage{grid-template-columns:1fr}.shelf{height:280px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="alpona" aria-hidden="true"><defs><pattern id="al" width="90" height="90" patternUnits="userSpaceOnUse">
+ <g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="45" cy="45" r="7"/>
+ <ellipse cx="45" cy="45" rx="4" ry="18"/><ellipse cx="45" cy="45" rx="4" ry="18" transform="rotate(45 45 45)"/>
+ <ellipse cx="45" cy="45" rx="4" ry="18" transform="rotate(90 45 45)"/><ellipse cx="45" cy="45" rx="4" ry="18" transform="rotate(135 45 45)"/>
+ <circle cx="0" cy="0" r="4"/><circle cx="90" cy="0" r="4"/><circle cx="0" cy="90" r="4"/><circle cx="90" cy="90" r="4"/></g></pattern></defs>
+ <rect width="100%" height="100%" fill="url(#al)"/></svg>
+<svg class="bridge" id="bridge" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
+ <pattern id="truss" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26" stroke="#F0A81C" stroke-width="1.5"/></pattern></defs>
+ <path d="M60 180L330 40Q600 190 870 40L1140 180Z" fill="url(#truss)" stroke="#F0A81C" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M0 180H1200V220H0Z" fill="#F0A81C"/></svg>
+
+<main class="scene" id="scene"><div class="stage" id="stage">
+ <section class="hero">
+  <h1>হিসাবখাতা<span class="en">HisabKhata</span></h1>
+  <p class="welcome">হিসাবখাতায় স্বাগতম!</p>
+  <p class="tag">আপনার প্রতিদিনের হিসাব, এখন আরও সহজ।<small>পাড়ার দোকানের অর্ডার, বাকি আর কথা দেওয়া পেমেন্ট — কিছুই আর ভুলবে না।</small></p>
+  <div class="shelf" aria-hidden="true">
+   <div class="gen" style="--z:90px;--d:0s;left:8%;top:40px"></div><div class="gen" style="--z:-60px;--d:1s;left:84%;top:20px"></div>
+   <div class="gen" style="--z:120px;--d:2s;left:76%;top:200px"></div><div class="gen" style="--z:30px;--d:.6s;left:14%;top:210px"></div>
+   <div class="book">
+    <div class="f front"><svg viewBox="0 0 100 100" fill="none" stroke="#F0A81C" stroke-width="2"><circle cx="50" cy="50" r="9"/>
+     <ellipse cx="50" cy="50" rx="6" ry="26"/><ellipse cx="50" cy="50" rx="6" ry="26" transform="rotate(45 50 50)"/>
+     <ellipse cx="50" cy="50" rx="6" ry="26" transform="rotate(90 50 50)"/><ellipse cx="50" cy="50" rx="6" ry="26" transform="rotate(135 50 50)"/></svg><b>খাতা</b></div>
+    <div class="f back"><b>হিসাব</b></div><div class="f pages r"></div><div class="f pages l"></div><div class="f cap t"></div><div class="f cap b"></div>
+   </div><div class="shadow"></div>
+  </div>
+  <div class="coin">বাকি <span id="due">₹০</span></div>
+ </section>
+
+ <div class="panels">
+  <section class="panel" style="--z:40px"><h2>নতুন অর্ডার</h2>
+   <label for="c">ক্রেতার নাম <small>(পরীক্ষামূলক ডেটা)</small></label><input id="c" value="rina" autocomplete="off">
+   <label for="m">ক্রেতার বার্তা <small>(যেমন: 2 kg atta, 1 kg rice — atta/rice/dal/sugar/oil)</small></label><input id="m" value="same as last week, plus 2 kg atta" autocomplete="off">
+   <label for="a">জমা পেয়েছি (₹)</label><input id="a" type="number" min="0" value="450">
+   <div class="row">
+    <button class="go" id="bo">অর্ডার দিন</button>
+    <button class="go" id="bp">টাকা জমা লিখুন</button>
+    <button id="br">তাগাদার বার্তা</button>
+   </div></section>
+  <section class="panel" style="--z:80px"><h2>ফলাফল</h2>
+   <div class="out empty" id="out" aria-live="polite">অর্ডার দিন অথবা আজকের তালিকা খুলুন।</div>
+   <div class="row"><button id="bd">আজকের তালিকা</button>
+    <button id="bm">কী মনে আছে?</button>
+    <button id="bf">আমাকে ভুলে যান</button></div></section>
+ </div>
+</div></main>
+
+<script>
+const $=id=>document.getElementById(id);
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const bn=n=>Number(n).toLocaleString('bn-IN');
+const rs=n=>'₹'+bn(Math.round(n));
+const NAMES={atta:'আটা',rice:'চাল',dal:'ডাল',sugar:'চিনি',oil:'তেল'};
+const UNITS={kg:'কেজি',l:'লিটার'};
+const line=i=>`${bn(i.qty)} ${UNITS[i.unit||'kg']||i.unit||''} ${NAMES[i.name]||i.name}`;
+const setDue=n=>{$('due').textContent=rs(n)};
+const cust=()=>$('c').value.trim();
+function put(...nodes){const o=$('out');o.className='out';o.replaceChildren(...nodes);void o.offsetWidth;o.classList.add('pop')}
+async function call(url,opt){
+  try{const r=await fetch(url,opt);const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.detail?JSON.stringify(j.detail):'সার্ভারে সমস্যা '+r.status);return j}
+  catch(e){put(h('p','err','কিছু একটা গোলমাল হয়েছে: '+e.message+' (টার্মিনালে বিস্তারিত দেখুন)'));return null}}
+const post=(u,b)=>call(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const needCust=()=>{if(cust())return true;put(h('p','err','ক্রেতার নাম লিখুন।'));return false};
+
+let pendingOrder = null;
+function resetOrderPreview(){
+  pendingOrder = null;
+  $('bo').textContent = 'অর্ডার দিন';
+  $('bo').disabled = false;
+}
+$('c').addEventListener('input', resetOrderPreview);
+$('m').addEventListener('input', resetOrderPreview);
+$('a').addEventListener('input', resetOrderPreview);
+
+$('bo').onclick=async()=>{
+  if(!needCust())return;
+  const payload={customer:cust(),message:$('m').value,paid_amount:+$('a').value||0};
+  if(!pendingOrder){
+    const d=await post('/preview-order',payload);if(!d)return;
+    if(!d.items.length)return put(h('p','',''+(d.message||'অর্ডার তৈরি করা গেল না।')));
+    pendingOrder={...payload,items:d.items};
+    const ul=h('ul');d.items.forEach(i=>ul.append(h('li','',line(i))));
+    const confirm=h('button','go','নিশ্চিত করে সেভ করুন');
+    confirm.onclick=async()=>{
+      confirm.disabled=true;
+      const saved=await post('/order',{...pendingOrder,expected_items:pendingOrder.items});
+      if(!saved){confirm.disabled=false;return}
+      if(!saved.items.length){resetOrderPreview();return put(h('p','',''+(saved.message||'অর্ডার সেভ করা গেল না।')))}
+      setDue(saved.due_now);
+      const n=[h('h3','','অর্ডার হয়ে গেছে'),ul,h('p','','মোট: '+rs(saved.total)),h('p','','জমা পেয়েছি: '+rs(saved.paid)),h('p','','এখন বাকি: '+rs(saved.due_now)),h('p','',saved.memory_saved?'ক্রেতার তথ্য মনে রাখা হয়েছে (Geniffy-তে সিঙ্ক হয়েছে)।':'অর্ডার সেভ হয়েছে, কিন্তু Geniffy মেমোরি সিঙ্ক করতে সমস্যা হয়েছে।')];
+      if(saved.previous_due>0)n.push(h('p','flag','আগের বাকি: '+rs(saved.previous_due)+'। '+saved.flag));
+      resetOrderPreview();
+      put(...n);
+    };
+    const cancel=h('button','','বাতিল');
+    cancel.onclick=()=>{resetOrderPreview();put(h('p','','অর্ডার বাতিল করা হয়েছে। কিছুই সেভ হয়নি।'))};
+    $('bo').textContent='যাচাই করুন ↓';
+    $('bo').disabled=true;
+    put(h('h3','','সেভ করার আগে অর্ডারটা দেখে নিন'),ul,h('p','','আনুমানিক মোট: '+rs(d.total)),h('p','','জমা পেয়েছি: '+rs(payload.paid_amount)),h('p','','এটা শুধু প্রিভিউ। এখনও কিছুই সেভ হয়নি।'),confirm,cancel);
+    return;
+  }
+  // The visible confirmation action is rendered in the preview panel.
+};
+$('bp').onclick=async()=>{if(!needCust())return;
+  const d=await post('/payment',{customer:cust(),amount:+$('a').value||0});if(!d)return;
+  setDue(d.due_now);put(h('h3','','টাকা জমা লেখা হয়েছে'),h('p','','এখন বাকি: '+rs(d.due_now)),h('p','',d.memory_saved?'পেমেন্ট Geniffy মেমোরিতে সেভ হয়েছে।':'পেমেন্ট খাতায় লেখা হয়েছে; Geniffy সিঙ্কে সমস্যা হয়েছে।'))};
+$('br').onclick=async()=>{if(!needCust())return;
+  const d=await call('/reminder/'+encodeURIComponent(cust()));if(!d)return;
+  const b=h('button','','কপি করুন');b.onclick=()=>navigator.clipboard.writeText(d.draft);
+  put(h('h3','','তাগাদার বার্তা'),h('pre','',d.draft),b)};
+$('bd').onclick=async()=>{
+  const d=await call('/daily');if(!d)return;const n=[h('h3','','ডেলিভারি')];
+  const dl=h('ul');d.deliveries.forEach(x=>{let t=x.items;try{t=JSON.parse(x.items).map(line).join(', ')}catch{}
+    dl.append(h('li','',`${x.customer}: ${t}`))});if(!dl.children.length)dl.append(h('li','','কিছু নেই'));
+  const cl=h('ul');d.collect.forEach(x=>cl.append(h('li','',`${x.customer}: ${rs(x.due)}`)));if(!cl.children.length)cl.append(h('li','','কিছু নেই'));
+  const pl=h('ul');d.promises_due.forEach(x=>pl.append(h('li','',`${x.customer}: ${x.note} (${x.due_on})`)));if(!pl.children.length)pl.append(h('li','','কিছু নেই'));
+  put(...n,dl,h('h3','','আদায় করতে হবে'),cl,h('h3','','কথা দেওয়া পেমেন্ট'),pl)};
+$('bm').onclick=async()=>{if(!needCust())return;
+  const d=await call('/remember/'+encodeURIComponent(cust()));if(d)put(h('h3','','খাতার যা মনে আছে'),h('pre','',d.memory))};
+$('bf').onclick=async()=>{if(!needCust())return;
+  const d=await call('/customer/'+encodeURIComponent(cust()),{method:'DELETE'});
+  if(d)put(h('h3','','মেমোরি মুছে ফেলা হয়েছে'),h('p','',cust()+': Geniffy মেমোরি মুছে ফেলা হয়েছে।'))};
+
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const s=$('stage'),b=$('bridge');
+  addEventListener('mousemove',e=>{
+    s.style.setProperty('--rx',((.5-e.clientY/innerHeight)*7)+'deg');
+    s.style.setProperty('--ry',((e.clientX/innerWidth-.5)*9)+'deg');
+    b.style.setProperty('--bx',((.5-e.clientX/innerWidth)*30)+'px')})}
+</script>
+</body>
+</html>
