@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # হিসাবখাতা (HisabKhata) — PS-02: Digital Khata for Neighbourhood Retail
 
 > হিসাবখাতায় স্বাগতম! আপনার প্রতিদিনের হিসাব, এখন আরও সহজ।
@@ -58,3 +59,6 @@ The Geniffy round-trip test is skipped unless `GENIFFY_API_KEY` is configured. I
 ## Environment variables
 
 See `.env.example`. `GENIFFY_API_KEY` is required for the memory-first flow. `SHOP_ID` identifies the shop deployment. `ANTHROPIC_API_KEY` is currently optional/reserved; the current demo parser uses the recalled structured Geniffy memory and a small catalogue parser.
+=======
+# HisabKhata
+>>>>>>> b602a91ba8fa044f3ce571a1647b886dee51c208
